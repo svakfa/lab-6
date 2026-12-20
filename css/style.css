@@ -1,0 +1,115 @@
+:root {
+  --blue: #0065df;
+  --ink: #122541;
+  --shadow: 0 5px 20px #16386616;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #f7faff; font: 16px/1.45 Arial, sans-serif; }
+.wrap { width: min(1120px, 92%); margin: auto; }
+header, footer, nav, .benefits, form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+header, footer { padding: 18px 0; }
+a { color: inherit; text-decoration: none; transition: color .2s; }
+a:hover, .logo, .benefits span { color: var(--blue); }
+.logo { font-size: 25px; font-weight: bold; }
+.logo span { display: inline-block; transform: rotate(-35deg); }
+nav { gap: 26px; font-size: 15px; }
+.hero {
+  background: linear-gradient(90deg, #08254cda, transparent 90%), url("../images/greece.jpg");
+  background-position: center;
+  background-size: cover;
+  padding: 72px 0 110px;
+  color: white;
+}
+h1 { margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; letter-spacing: -.04em; }
+.hero p { font-size: 19px; }
+form { align-items: end; }
+.search {
+  position: relative;
+  margin-top: -60px;
+  background: white;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border-radius: 16px;
+}
+label { flex: 1 1 150px; font-size: 14px; font-weight: bold; min-width: 0; }
+.search label:first-child { flex-grow: 2; }
+input, select, button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 12px;
+  margin-top: 6px;
+  border: 1px solid #c9d6e5;
+  border-radius: 9px;
+  font: 16px Arial, sans-serif;
+  background: white;
+  color: var(--ink);
+  transition: box-shadow .22s, background-color .22s, transform .22s;
+}
+button { width: auto; padding: 0 32px; border: 0; background: var(--blue); color: white; cursor: pointer; }
+button:hover { background: #004fb0; transform: translateY(-2px); box-shadow: 0 6px 12px #00377338; }
+input:focus, select:focus, button:focus, a:focus { outline: 3px solid #ffab20; outline-offset: 3px; }
+.benefits { list-style: none; padding: 0; margin: 30px 0; justify-content: space-evenly; }
+.benefits span { font-size: 22px; font-weight: bold; vertical-align: middle; margin-right: 6px; }
+section[id] { margin: 36px 0; }
+h2 { font-size: clamp(23px, 3vw, 30px); margin: 0 0 16px; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+#deals .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 18px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transition: transform .3s, box-shadow .3s;
+}
+.card:hover {
+  transform: scale(1.035);
+  box-shadow: 0 12px 30px #14498338;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blue), #00c8ed);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.card:hover::after { opacity: 1; }
+.card img { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; }
+.card h3 { margin: 14px 16px 3px; }
+.card p { margin: 0 16px 8px; color: #55687e; }
+.card strong { margin: 0 12px 0 16px; }
+#deals strong { color: #ce2450; }
+del { font-size: 14px; color: #627186; }
+.sale { position: absolute; top: 14px; right: 14px; padding: 4px 10px; border-radius: 18px; background: #ce2450; color: white; }
+#news {
+  padding: 36px;
+  color: white;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #08254cee, #08254c48), url("../images/bali.jpg") center 48% / cover;
+}
+#news form { max-width: 530px; }
+output { display: block; margin-top: 12px; }
+@media (max-width: 850px) {
+  .grid, #deals .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search label { flex: 1 1 40%; }
+  .search button { width: 100%; }
+}
+@media (max-width: 550px) {
+  nav { font-size: 14px; gap: 12px; }
+  .hero { padding: 42px 0 75px; }
+  .benefits { flex-direction: column; align-items: start; gap: 6px; }
+  .grid, #deals .grid { grid-template-columns: 1fr; }
+  .search label, #news label, #news button { flex-basis: 100%; }
+  .search, #news { padding: 18px; }
+}
