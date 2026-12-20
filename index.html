@@ -3,28 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TripGo — путешествия</title>
+  <title>Дальше — путешествия</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body id="top">
   <header class="wrap">
-    <a class="logo" href="#top"><span>➤</span> TripGo</a>
+    <a class="logo" href="#top">Дальше ↗</a>
     <nav>
       <a href="#places">Направления</a>
       <a href="#deals">Спецпредложения</a>
       <a href="#news">Рассылка</a>
     </nav>
   </header>
-  <main id="top">
-    <section class="hero">
-      <div class="wrap">
-        <h1>Открывай мир<br>вместе с TripGo</h1>
-        <p>От побережья Италии до ледников Исландии</p>
-      </div>
-    </section>
-    <div class="wrap">
+  <main class="wrap">
+    <div class="intro">
+      <section class="hero">
+        <p>Путешествия по Европе и Азии</p>
+        <h1>Куда поедем<br>в этот раз?</h1>
+      </section>
       <form class="search" action="#places">
-        <label>Куда поедем?
+        <h2>Подобрать поездку</h2>
+        <label class="wide">Страна
           <select id="country">
             <option value="">Все направления</option>
             <option>Италия</option><option>Греция</option>
@@ -36,13 +35,15 @@
         <label>Гости<input type="number" id="guests" value="2" min="1" max="10" required></label>
         <button>Найти</button>
       </form>
+    </div>
+    <div>
       <ul class="benefits">
         <li><span>₽</span> Прямые цены отелей</li>
         <li><span>✓</span> Бесплатная отмена</li>
         <li><span>◷</span> Поддержка 24/7</li>
       </ul>
       <section id="places">
-        <h2>Популярные направления</h2>
+        <h2>Четыре идеи для поездки</h2>
         <div class="grid">
           <article class="card">
             <img src="images/italy.jpg" alt="Цветные дома на скалах у моря">
@@ -71,7 +72,7 @@
         </div>
       </section>
       <section id="deals">
-        <h2>Специальные предложения</h2>
+        <h2>Туры со скидкой</h2>
         <div class="grid">
           <article class="card">
             <img src="images/sea.jpg" alt="Бунгало над лагуной">
@@ -106,7 +107,7 @@
       </section>
     </div>
   </main>
-  <footer class="wrap">© 2026 TripGo <a href="#top">Наверх ↑</a></footer>
+  <footer class="wrap">© 2026 Дальше <a href="#top">Наверх ↑</a></footer>
   <script>
     const start = document.querySelector('#start');
     const end = document.querySelector('#end');
@@ -118,7 +119,7 @@
       for (const card of document.querySelectorAll('#places .card')) {
         card.hidden = country !== '' && card.querySelector('h3').textContent !== country;
       }
-      location.hash = 'places';
+      document.querySelector('#places').scrollIntoView();
     });
     document.querySelector('#news form').addEventListener('submit', event => {
       event.preventDefault();
