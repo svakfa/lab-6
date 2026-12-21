@@ -3,128 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Дальше — путешествия</title>
+  <link rel="icon" href="images/icon.svg">
+  <title>Дальше — бронирование путешествий</title>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body id="top">
-  <header class="wrap">
-    <a class="logo" href="#top">Дальше ↗</a>
+  <header>
+    <a class="brand" href="#top"><i class="bi bi-send-fill"></i>Дальше</a>
     <nav>
-      <a href="#places">Направления</a>
-      <a href="#deals">Спецпредложения</a>
-      <a href="#news">Рассылка</a>
+      <a href="#places">Направления</a><a href="#search" data-tab="0">Отели</a>
+      <a href="#search" data-tab="1">Авиабилеты</a><a href="#search" data-tab="2">Туры</a><a href="#about">О нас</a>
     </nav>
+    <div class="actions">
+      <a href="#search" aria-label="Поиск"><i class="bi bi-search"></i></a>
+      <button id="saved" aria-pressed="false" aria-label="Избранное"><i class="bi bi-heart"></i></button>
+      <button class="login" popovertarget="account">Войти</button><button class="btn" popovertarget="account">Регистрация</button>
+    </div>
   </header>
-  <main class="wrap">
-    <div class="intro">
-      <section class="hero">
-        <p>Путешествия по Европе и Азии</p>
-        <h1>Куда поедем<br>в этот раз?</h1>
-      </section>
-      <form class="search" action="#places">
-        <h2>Подобрать поездку</h2>
-        <label class="wide">Страна
-          <select id="country">
-            <option value="">Все направления</option>
-            <option>Италия</option><option>Греция</option>
-            <option>Турция</option><option>Исландия</option>
-          </select>
+  <main>
+    <section class="hero">
+      <h1>Открывай<br>мир вместе<br><span>с «Дальше»</span></h1>
+      <p>Путешествия, которые вдохновляют.<br>Бронируй легко — живи ярко!</p>
+      <div class="note">Больше,<br>чем просто<br>путешествия ♡</div>
+    </section>
+    <form id="search">
+      <div class="tabs" role="group" aria-label="Вид поездки">
+        <button type="button" aria-pressed="true"><i class="bi bi-building"></i>Отели</button>
+        <button type="button" aria-pressed="false"><i class="bi bi-airplane-fill"></i>Авиабилеты</button>
+        <button type="button" aria-pressed="false"><i class="bi bi-umbrella-fill"></i>Туры</button>
+        <button type="button" aria-pressed="false"><i class="bi bi-car-front-fill"></i>Аренда авто</button>
+      </div>
+      <div class="fields">
+        <label><i class="bi bi-geo-alt"></i>Куда вы хотите поехать?
+          <input type="search" id="country" list="countries" placeholder="Страна или город">
+          <datalist id="countries">
+            <option value="Италия"></option><option value="Греция"></option><option value="Турция"></option><option value="Исландия"></option>
+          </datalist>
         </label>
-        <label>Заезд<input type="date" id="start"></label>
-        <label>Выезд<input type="date" id="end"></label>
-        <label>Гости<input type="number" id="guests" value="2" min="1" max="10" required></label>
-        <button>Найти</button>
-      </form>
-    </div>
-    <div>
-      <ul class="benefits">
-        <li><span>₽</span> Прямые цены отелей</li>
-        <li><span>✓</span> Бесплатная отмена</li>
-        <li><span>◷</span> Поддержка 24/7</li>
-      </ul>
-      <section id="places">
-        <h2>Четыре идеи для поездки</h2>
-        <div class="grid">
-          <article class="card">
-            <img src="images/italy.jpg" alt="Цветные дома на скалах у моря">
-            <h3>Италия</h3>
-            <p>Манарола</p>
-            <strong>от 56 000 ₽</strong>
-          </article>
-          <article class="card">
-            <img src="images/greece.jpg" alt="Белые дома Санторини на закате">
-            <h3>Греция</h3>
-            <p>Санторини</p>
-            <strong>от 48 000 ₽</strong>
-          </article>
-          <article class="card">
-            <img src="images/turkey.jpg" alt="Воздушные шары над долиной">
-            <h3>Турция</h3>
-            <p>Каппадокия</p>
-            <strong>от 32 000 ₽</strong>
-          </article>
-          <article class="card">
-            <img src="images/iceland.jpg" alt="Горы и чёрный песок Стокснеса">
-            <h3>Исландия</h3>
-            <p>Стокснес</p>
-            <strong>от 78 000 ₽</strong>
-          </article>
-        </div>
-      </section>
-      <section id="deals">
-        <h2>Туры со скидкой</h2>
-        <div class="grid">
-          <article class="card">
-            <img src="images/sea.jpg" alt="Бунгало над лагуной">
-            <span class="sale">−20%</span>
-            <h3>Мальдивы</h3>
-            <strong>120 000 ₽</strong> <del>150 000 ₽</del>
-          </article>
-          <article class="card">
-            <img src="images/mountains.jpg" alt="Озеро Брайес в Доломитовых Альпах">
-            <span class="sale">−25%</span>
-            <h3>Италия</h3>
-            <strong>90 000 ₽</strong> <del>120 000 ₽</del>
-          </article>
-          <article class="card">
-            <img src="images/japan.jpg" alt="Вечерняя улица Киото">
-            <span class="sale">−15%</span>
-            <h3>Япония</h3>
-            <strong>85 000 ₽</strong> <del>100 000 ₽</del>
-          </article>
-        </div>
-      </section>
-      <section id="news">
-        <h2>Письма о путешествиях</h2>
-        <p>Раз в неделю — новые маршруты и скидки на туры.</p>
-        <form>
-          <label>Электронная почта
-            <input type="email" placeholder="name@example.com" required>
-          </label>
-          <button>Подписаться</button>
-        </form>
-        <output></output>
-      </section>
-    </div>
-  </main>
-  <footer class="wrap">© 2026 Дальше <a href="#top">Наверх ↑</a></footer>
-  <script>
-    const start = document.querySelector('#start');
-    const end = document.querySelector('#end');
-    start.addEventListener('change', () => end.min = start.value);
+        <label><i class="bi bi-calendar-week"></i><span>Заезд</span><input type="date" id="start"></label>
+        <label><i class="bi bi-calendar-week"></i><span>Выезд</span><input type="date" id="end"></label>
+        <label><i class="bi bi-person"></i><span>Гости</span>
+          <select id="guests"><option>1 взрослый</option><option selected>2 взрослых</option><option>3 взрослых</option><option>4 взрослых</option></select>
+        </label>
+        <button class="btn">Найти</button>
+      </div>
+    </form>
+    <ul class="benefits" id="about">
+      <li><i class="bi bi-suitcase-lg"></i>Выгодные цены<small>Лучшие предложения</small></li>
+      <li><i class="bi bi-shield-check"></i>Надёжное бронирование<small>Ваши данные под защитой</small></li>
+      <li><i class="bi bi-headset"></i>Поддержка 24/7<small>Всегда на связи</small></li>
+      <li><i class="bi bi-star"></i>Более 100 000<small>довольных путешественников</small></li>
+    </ul>
 
-    document.querySelector('.search').addEventListener('submit', event => {
-      event.preventDefault();
-      const country = document.querySelector('#country').value;
-      for (const card of document.querySelectorAll('#places .card')) {
-        card.hidden = country !== '' && card.querySelector('h3').textContent !== country;
-      }
-      document.querySelector('#places').scrollIntoView();
-    });
-    document.querySelector('#news form').addEventListener('submit', event => {
-      event.preventDefault();
-      document.querySelector('output').textContent = 'Учебная форма. Адрес проверен, данные не отправлены.';
-    });
-  </script>
+    <section id="places">
+      <div class="heading"><h2>Популярные направления</h2><button id="all">Смотреть все <i class="bi bi-arrow-right"></i></button></div>
+      <p id="empty" role="status" hidden></p>
+      <div class="grid">
+        <article class="card">
+          <img src="images/italy.jpg" alt="Разноцветные дома Манаролы у моря">
+          <h3>Италия</h3><p><i class="bi bi-geo-alt-fill"></i> Манарола, Рим, Венеция</p>
+          <strong>от 56 000 ₽</strong><button class="heart" aria-label="Италия в избранном" aria-pressed="false"><i class="bi bi-heart"></i></button>
+        </article>
+        <article class="card">
+          <img src="images/greece.jpg" alt="Санторини вечером">
+          <h3>Греция</h3><p><i class="bi bi-geo-alt-fill"></i> Санторини, Афины, Крит</p>
+          <strong>от 48 000 ₽</strong><button class="heart" aria-label="Греция в избранном" aria-pressed="false"><i class="bi bi-heart"></i></button>
+        </article>
+        <article class="card">
+          <img src="images/turkey.jpg" alt="Воздушные шары в Каппадокии">
+          <h3>Турция</h3><p><i class="bi bi-geo-alt-fill"></i> Стамбул, Каппадокия</p>
+          <strong>от 32 000 ₽</strong><button class="heart" aria-label="Турция в избранном" aria-pressed="false"><i class="bi bi-heart"></i></button>
+        </article>
+        <article class="card">
+          <img src="images/iceland.jpg" alt="Горы и чёрный песок Стокснеса">
+          <h3>Исландия</h3><p><i class="bi bi-geo-alt-fill"></i> Стокснес, Рейкьявик</p>
+          <strong>от 78 000 ₽</strong><button class="heart" aria-label="Исландия в избранном" aria-pressed="false"><i class="bi bi-heart"></i></button>
+        </article>
+      </div>
+    </section>
+
+    <section id="deals">
+      <div class="heading"><h2>Специальные предложения</h2><button popovertarget="offers">Смотреть все <i class="bi bi-arrow-right"></i></button></div>
+      <div class="grid">
+        <article class="card">
+          <img src="images/sea.jpg" alt="Бунгало над лагуной"><span class="sale">−20%</span>
+          <h3>Мальдивы</h3><p>Неделя у океана</p>
+          <strong>от 120 000 ₽</strong> <del>150 000 ₽</del><button class="book" aria-label="Тур на Мальдивы"><i class="bi bi-arrow-right"></i></button>
+        </article>
+        <article class="card">
+          <img src="images/mountains.jpg" alt="Озеро Брайес в Доломитовых Альпах"><span class="sale">−25%</span>
+          <h3>Италия</h3><p>Озёра и вершины Альп</p>
+          <strong>от 90 000 ₽</strong> <del>120 000 ₽</del><button class="book" aria-label="Тур в Италию"><i class="bi bi-arrow-right"></i></button>
+        </article>
+        <article class="card">
+          <img src="images/japan.jpg" alt="Вечерняя улица Киото"><span class="sale">−15%</span>
+          <h3>Япония</h3><p>Улицы старого Киото</p>
+          <strong>от 85 000 ₽</strong> <del>100 000 ₽</del><button class="book" aria-label="Тур в Японию"><i class="bi bi-arrow-right"></i></button>
+        </article>
+      </div>
+    </section>
+
+    <section id="news">
+      <i class="bi bi-send-fill"></i>
+      <h2>Получай лучшие предложения первым</h2>
+      <p>Подпишись на рассылку и будь в курсе скидок, новых направлений<br>и эксклюзивных туров.</p>
+      <form><input type="email" placeholder="Ваш e-mail" aria-label="Электронная почта" required><button class="btn">Подписаться</button></form>
+      <output></output>
+      <div class="note">Путешествия<br>начинаются<br>с мечты ♡</div>
+    </section>
+  </main>
+  <footer>
+    <div class="bar">
+      <a class="brand" href="#top"><i class="bi bi-send-fill"></i>Дальше<small>Путешествуй. Открывай. Живи.</small></a>
+      <nav><a href="#about">О нас</a><button popovertarget="help">Помощь</button><button popovertarget="offers">Условия</button><a href="#news">Рассылка</a><a href="mailto:hello@dalshe.example">Контакты</a></nav>
+      <div class="social"><a href="https://vk.com/">VK</a><a href="https://t.me/" aria-label="Telegram"><i class="bi bi-telegram"></i></a><a href="https://youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a href="https://instagram.com/" aria-label="Instagram"><i class="bi bi-instagram"></i></a></div>
+    </div>
+    <div class="legal">© 2026 Дальше. Все права защищены.<button popovertarget="help">Политика конфиденциальности</button><button popovertarget="offers">Пользовательское соглашение</button></div>
+  </footer>
+  <div popover id="offers">Скидки на туры на Мальдивы, в Италию и Японию уже учтены в цене. Цены указаны за одного взрослого. Сайт учебный, оплата и бронирование не предусмотрены.</div>
+  <div popover id="help">Выберите направление или добавьте его в избранное с помощью сердечка. Данные не отправляются на сервер.</div>
+  <div popover id="account">Это учебная версия сервиса. Избранное и поиск доступны без регистрации.</div>
+  <dialog><h2></h2><p></p><form method="dialog"><button class="btn">Закрыть</button></form></dialog>
 </body>
 </html>

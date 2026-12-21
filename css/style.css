@@ -1,126 +1,136 @@
-:root {
-  --ink: #203d39;
-  --accent: #b44224;
-  --line: #ded8cb;
+* { box-sizing: border-box }
+:root { --blue: #0067ed; --cyan: #00c2ff; --pink: #e40049; --line: #e4e9f1; --shadow: 0 5px 20px #173a6410 }
+html { background: #f8fafc; font: 16px/1.3 Roboto,sans-serif; color: #0c1932 }
+body { margin: auto; max-width: 1080px; background: white; box-shadow: var(--shadow) }
+a,button { text-decoration: none; color: inherit; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s }
+button,input,select { font: inherit; color: inherit; background: none; border: 0; padding: 0; min-width: 0 }
+h1,h2,h3,p,ul { margin: 0 }
+a:hover,button:hover { color: var(--blue) }
+:focus { outline: 3px solid var(--cyan); outline-offset: 3px }
+header,nav,.actions,.tabs,.fields,.benefits,.heading,.bar,.social,.legal,#news form { display: flex; align-items: center }
+header,.bar { justify-content: space-between; gap: 16px; padding: 17px 22px 17px 30px; background: #fafcff }
+.brand { font-size: 30px; font-weight: 800; letter-spacing: -.8px }
+.brand i { color: var(--blue); font-size: 40px; margin-right: 12px; vertical-align: middle }
+nav { gap: 26px; font-weight: 500; font-size: 15px }
+.actions { gap: 14px; font-size: 15px }
+.actions i { font-size: 20px; margin: 0 5px }
+.btn,.login { padding: 13px 20px; border-radius: 7px; font-weight: 500 }
+.login { border: 1px solid #d5deeb }
+.btn,.book { background: var(--blue); color: white }
+.btn:hover,.book:hover { background: #034eb6; color: white; box-shadow: 0 5px 14px #0055c83b }
+.hero { position: relative; color: white; padding: 8% 5% 18%; background: linear-gradient(90deg,#002c55f5,#052f5d80 42%,#0324490d 80%),url(../images/island.jpg) center 54% / cover }
+h1 { font-size: clamp(44px,6.6vw,70px); letter-spacing: -1.7px; line-height: .96 }
+h1 span { color: #67caff }
+.hero p { margin-top: 21px; font-size: clamp(17px,2.4vw,25px) }
+.note { position: absolute; right: 4%; top: 5%; transform: rotate(-15deg); font: 500 37px/1.02 Caveat,cursive; text-shadow: 0 1px 5px #00244f; color: white }
+#search,#places,#deals,.benefits { margin-inline: 2.5% }
+#search { position: relative; margin-top: -13%; background: white; box-shadow: 0 6px 26px #162c5419; border-radius: 12px; overflow: hidden }
+.tabs { background: #f2f5fa }
+.tabs button { position: relative; padding: 20px 34px; font-size: 17px }
+.tabs i { margin-right: 14px; font-size: 27px; vertical-align: middle; color: #415169 }
+.tabs [aria-pressed=true] { background: white; font-weight: 600; color: var(--blue) }
+.tabs [aria-pressed=true] i { color: inherit }
+.tabs [aria-pressed=true]::after { content: ''; position: absolute; inset: auto 12% 0; height: 4px; background: var(--blue); border-radius: 5px 5px 0 0 }
+.fields { gap: 13px; padding: 24px; align-items: stretch }
+.fields label { display: grid; align-content: center; gap: 6px; flex: 1; position: relative; font-size: 15px; font-weight: 600; padding: 14px 12px 14px 53px; min-width: 0; border: 1px solid var(--line); border-radius: 7px; transition: box-shadow .2s }
+.fields label:first-child { flex: 1.82 }
+.fields label:focus-within { box-shadow: 0 0 0 2px var(--blue) }
+.fields i { position: absolute; top: calc(50% - 13px); left: 15px; font-size: 25px }
+.fields input,.fields select { font-weight: 400; font-size: 14px; color: #51617b; width: 100% }
+.fields input:focus,.fields select:focus { outline: none }
+.fields .btn { font-size: 19px; padding: 15px 26px }
+.benefits { justify-content: space-between; padding: 52px 5px 45px; list-style: none }
+.benefits li { font-size: 15px; font-weight: 600; display: grid; grid-template-columns: auto 1fr; gap: 3px 16px; align-items: center }
+.benefits i { grid-row: span 2; font-size: 44px; color: var(--blue) }
+small { color: #53617b; font-size: 13px; font-weight: 400 }
+.heading { justify-content: space-between; gap: 10px; margin-bottom: 16px }
+h2 { font-size: clamp(23px,3vw,33px); letter-spacing: -.6px }
+.heading button { color: #005fcf; font-size: 17px; font-weight: 500; flex-shrink: 0 }
+.heading i { font-size: 22px }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px }
+.card { position: relative; padding: 0 16px 18px; border: 1px solid #edf1f7; border-radius: 10px; background: white; box-shadow: var(--shadow); transition: transform .3s, box-shadow .3s; overflow: hidden }
+.card::after { content: ''; position: absolute; inset: auto 0 0; height: 5px; background: linear-gradient(90deg,var(--blue),var(--cyan)); opacity: 0; transition: opacity .3s }
+.card:hover,.card:focus-within { transform: translateY(-4px) scale(1.025); box-shadow: 0 12px 28px #06499430 }
+.card:hover::after,.card:focus-within::after { opacity: 1 }
+.card img { display: block; width: calc(100% + 32px); margin: 0 -16px 12px; aspect-ratio: 1.13; object-fit: cover; transition: filter .3s }
+.card:hover img { filter: saturate(1.22) }
+h3 { font-size: 21px }
+.card p { font-size: 14px; color: #52617a; margin: 6px 0 16px }
+.card p i { color: var(--blue) }
+strong { font-size: 21px }
+.heart,.book,.sale { position: absolute; right: 15px }
+.heart { font-size: 26px; bottom: 13px }
+.heart[aria-pressed=true],#saved[aria-pressed=true],#deals strong { color: var(--pink) }
+#deals { margin-top: 32px }
+#deals .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+#deals img { aspect-ratio: 1.8 }
+#deals h3 { font-size: 24px }
+#deals p { margin: 0 0 13px; font-size: 17px }
+.sale { top: 16px; background: var(--pink); color: white; font-size: 18px; padding: 4px 15px; border-radius: 20px }
+del { color: #667187; font-size: 18px; margin-left: 7px }
+.book { bottom: 16px; width: 43px; height: 43px; font-size: 22px; border-radius: 50% }
+#news { position: relative; margin: 34px 3px 0; padding: 32px 32px 33px 128px; color: white; border-radius: 12px; background: linear-gradient(90deg,#003c71cc,#05305355),url(../images/lake.jpg) center 51% / cover }
+#news > i { position: absolute; left: 45px; top: 32px; font-size: 50px }
+#news h2 { font-size: 28px }
+#news p { margin: 5px 0 18px; font-size: 18px }
+#news form { background: white; border-radius: 8px; max-width: 560px }
+#news input { color: #142137; padding: 16px; flex: 1 }
+#news button { padding: 16px 34px }
+#news .note { top: 18%; font-size: 32px }
+output:not(:empty) { display: block; margin-top: 10px }
+.bar { padding-block: 22px }
+.bar small { display: block; margin-left: 52px; letter-spacing: 0 }
+.social { gap: 20px }
+.social a { background: #e4edf9; color: #304568; font-weight: 700; border-radius: 6px; display: grid; place-items: center; height: 30px; width: 30px }
+.legal { padding: 20px 28px; border-top: 1px solid var(--line); font-size: 13px; gap: 22px; color: #475974 }
+.legal button:first-child { margin-left: auto }
+[popover],dialog { width: min(420px,90%); padding: 30px; border-radius: 16px; border: none; box-shadow: 0 8px 45px #162c543b }
+dialog p { margin: 15px 0 }
+@media (max-width: 1000px) {
+  nav,.actions,.social { gap: 12px }
+  header,.bar { flex-wrap: wrap; padding: 15px }
+  nav { order: 3; width: 100%; justify-content: space-evenly }
+  .fields,.benefits { flex-wrap: wrap }
+  .fields label,.fields label:first-child { flex: 1 1 39% }
+  .fields .btn { flex: 1 1 100% }
+  .tabs button { padding: 18px }
+  .benefits { gap: 20px; padding: 32px 0 }
+  .benefits li { width: 47% }
+  .grid { grid-template-columns: repeat(2,1fr) }
+  #deals .grid { grid-template-columns: repeat(auto-fit,minmax(min(290px,100%),1fr)) }
+  #news .note { display: none }
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: #faf8f1; color: var(--ink); font: 16px/1.45 Arial, sans-serif; }
-.wrap { width: min(1120px, 92%); margin: auto; }
-header, footer, nav, .benefits, #news form {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
+@media (max-width: 680px) {
+  .brand { font-size: 22px }
+  .brand i { font-size: 26px; margin-right: 6px }
+  .login,.actions .btn,.note,#news > i { display: none }
+  nav,.legal { flex-wrap: wrap; font-size: 13px }
+  .hero { padding: 45px 5% 27%; text-shadow: 0 1px 5px #002450; background-image: linear-gradient(90deg,#002c55f5,#052f5d80 75%,#03244920),url(../images/island.jpg) }
+  #search { margin-top: -18% }
+  .tabs { display: grid; grid-template-columns: repeat(4,1fr) }
+  .tabs button { padding: 12px 0; font-size: 12px }
+  .tabs i { margin: 0 auto 6px; display: block; font-size: 20px }
+  .fields { padding: 12px; gap: 8px }
+  .fields label { padding: 10px; font-size: 14px }
+  .fields label:first-child,.fields label:last-of-type { flex-basis: 100% }
+  .fields i { display: none }
+  .benefits li { font-size: 13px; gap: 4px }
+  .benefits i { font-size: 22px }
+  small { font-size: 12px }
+  .heading button { font-size: 13px }
+  .grid { gap: 9px }
+  .card { padding: 0 9px 14px }
+  .card img { margin: 0 -9px 10px; width: calc(100% + 18px) }
+  #places p { min-height: 36px }
+  #places strong { font-size: 16px }
+  .heart { right: 8px; bottom: 11px; font-size: 19px }
+  #news { padding: 24px 16px }
+  #news button { padding: 16px 10px }
+  .legal button:first-child { margin: 0 }
+  .bar small { margin: 0 }
 }
-header, footer { padding: 20px 0; }
-.logo { font: bold 32px Georgia, serif; }
-nav { font-size: 15px; gap: 24px; }
-a { color: inherit; text-decoration: none; transition: color .2s; }
-a:hover { color: var(--accent); }
-.intro { display: grid; grid-template-columns: 1.4fr 1fr; }
-.hero {
-  background: linear-gradient(0deg, #102720da, transparent 90%), url("../images/mountains.jpg");
-  background-position: center;
-  background-size: cover;
-  padding: 36px;
-  color: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-}
-h1, h2, h3 { margin: 0; font-family: Georgia, serif; }
-h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.05; }
-h2 { font-size: clamp(24px, 3vw, 30px); margin-bottom: 16px; }
-.search {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: end;
-  gap: 18px 12px;
-  background: #eee8d9;
-  padding: 32px;
-}
-.search h2, .wide { grid-column: 1 / -1; }
-.search h2 { margin: 0; }
-label { min-width: 0; font-size: 14px; font-weight: bold; }
-input, select, button {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  height: 46px;
-  padding: 0 10px;
-  margin-top: 6px;
-  border: 1px solid #c4beaf;
-  border-radius: 6px;
-  font: 16px Arial, sans-serif;
-  color: var(--ink);
-  background: white;
-}
-button {
-  background: var(--accent);
-  border: 0;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color .25s, transform .25s;
-}
-button:hover { background: #8c301a; transform: translateY(-2px); }
-input:focus, select:focus, button:focus, a:focus { outline: 3px solid #f5972e; outline-offset: 2px; }
-.benefits { margin: 0; list-style: none; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.benefits span { color: var(--accent); font-weight: bold; padding-right: 7px; }
-section[id] { margin: 32px 0; }
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-#deals .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.card {
-  overflow: hidden;
-  position: relative;
-  padding-bottom: 15px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 3px 12px #203d3912;
-  transition: transform .3s, box-shadow .3s;
-}
-.card:hover {
-  transform: scale(1.035);
-  box-shadow: 0 12px 24px #203d3933;
-}
-.card::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: var(--accent);
-  opacity: 0;
-  transition: opacity .3s;
-}
-.card:hover::after { opacity: 1; }
-.card img { display: block; width: 100%; aspect-ratio: 1.7; object-fit: cover; }
-.card h3 { margin: 12px 16px 3px; font-size: 22px; }
-.card p { margin: 0 16px 8px; }
-.card strong { margin: 0 8px 0 16px; color: var(--accent); }
-.sale { position: absolute; top: 12px; right: 12px; background: var(--accent); color: white; padding: 5px 12px; }
-del { font-size: 14px; }
-#news {
-  color: white;
-  padding: 32px;
-  background: linear-gradient(90deg, #102f2ef5, #102f2e55), url("../images/bali.jpg") center / cover;
-}
-#news form { max-width: 520px; align-items: end; }
-#news label { flex: 1 1 205px; }
-#news button { width: 155px; }
-output { display: block; margin-top: 10px; }
-@media (max-width: 960px) {
-  .intro { grid-template-columns: 1fr 1fr; }
-  .search { padding: 20px; }
-}
-@media (max-width: 850px) {
-  .grid, #deals .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .intro { grid-template-columns: 1fr; }
-  .hero { padding: 26px; min-height: 240px; }
-}
-@media (max-width: 550px) {
-  nav, .benefits { font-size: 14px; gap: 10px; }
-  .grid, #deals .grid, .search { grid-template-columns: 1fr; }
-  .search { gap: 10px; }
-  #news { padding: 20px; }
+@media (max-width: 370px) {
+  .grid { grid-template-columns: 1fr }
+  .benefits li { width: 100% }
+  .tabs button { font-size: 10px }
 }
